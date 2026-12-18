@@ -8,6 +8,8 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 * **`pwd`**, **`ls -la`**, **`cd` / `cd ..` / `cd ~`**
 * **`mkdir -p`** (nested directories), **`touch`** (empty files)
 * **`cp` / `mv`**, **`rm -ri`** (interactive delete), **`rmdir`**
+* **`sudo find / -name <filename>`** — Search the entire filesystem with admin privileges so restricted folders are included.
+* **`find / -name <filename> 2> /dev/null`** — Search as a standard user while hiding `Permission denied` errors (`stderr` redirected to `/dev/null`).
 
 ---
 
@@ -17,6 +19,7 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 * **`lscpu`** — View CPU architecture and core count.
 * **`free -h`** — Check total/used RAM and swap memory in human-readable format.
 * **`uptime`** — Check system runtime and current load averages.
+* **`systemctl status <service>`** — Verify whether a service (e.g., `nginx`) is `active (running)`, `enabled` at boot, and inspect recent log lines.
 * **`top`**, **`df -h`**, **`du -sh * | sort -h`**, **`lsblk`**, **`sudo apt update && sudo apt install <package> -y`**
 
 ---
@@ -32,6 +35,8 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 ## 4. File Permissions & Ownership
 * **`chmod 700 users.txt`** (restrict owner-only access)
 * **`sudo chown user:group file`**, **`whoami`**
+* **`id`** — Display full user identity profile (`UID`, primary `GID`, and all group memberships).
+* **`groups`** — Print a quick list of all group names the current user belongs to.
 
 ---
 
