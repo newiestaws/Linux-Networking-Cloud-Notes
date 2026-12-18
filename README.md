@@ -54,4 +54,4 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 ---
 
 ## Currently Learning
-* **AWS Cloud Fundamentals:** VPC architecture, CIDR subnetting, subnets, Security Groups vs. NACLs, EC2, and IAM.
+* **Core AWS Infrastructure:** EC2 & User Data, EBS Linux volume mounting, S3 bucket policies & versioning, IAM Least Privilege roles, and custom VPC networking (Subnets, IGW, Route Tables, Security Groups vs. NACLs).
