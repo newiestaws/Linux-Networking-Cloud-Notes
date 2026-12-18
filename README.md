@@ -29,6 +29,12 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 * **`echo >` vs. `echo >>`** (overwrite vs. append)
 * **`grep "error" app.log`**
 * **Pipes & Chaining**: `tail -n 20 app.log | grep "error"` vs. `tail -n 20 app.log && grep "error" app.log`
+* **`sudo journalctl -u <service>`** — View systemd logs filtered to a specific **U**nit/service (e.g., `nginx` or `ssh`).
+* **`sudo journalctl -u <service> -n 15`** — Show the last **N**umber (`15`) of log lines for a specific service.
+* **`sudo journalctl -u <service> -f`** — **F**ollow live service logs in real time (`Ctrl+C` to stop).
+* **`sudo journalctl -u <service> -p err -n 15`** — Filter by **P**riority (`err`) to show only the last 15 errors for a service.
+* **`sudo journalctl | grep "<text>"`** — Search systemd journal logs for a specific keyword or test entry (`logger`).
+* **`history -c && history -w`** — **C**lear in-memory Bash command history and **w**rite (`~/.bash_history`) to wipe sensitive/mistyped entries permanently.
 
 ---
 
