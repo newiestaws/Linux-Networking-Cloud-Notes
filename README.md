@@ -49,7 +49,7 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 ## 5. Network & Web Server Diagnostics
 * **`ip a`**, **`ip route`** (interfaces and routing table)
 * **`dig +short amazon.com`** (DNS resolution)
-* **`curl -I`** / **`curl -IL`** (HTTP headers and redirects)
+* **`curl -I http://localhost`** / **`curl -I`** / **`curl -IL`** (HTTP headers and redirects)
 
 ---
 
