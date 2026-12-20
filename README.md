@@ -63,8 +63,7 @@ Documenting real-world Linux administration, troubleshooting, and networking com
   * Launched `t3.micro` (Ubuntu 26.04 LTS), locked `SSH (22)` to `My IP`, opened `HTTP (80)` to `0.0.0.0/0`, and automated `nginx` installation via EC2 User Data.
   * Verified web server availability from the terminal using `curl -I http://localhost` and `curl -I http://<PUBLIC_IP>`.
   * Practiced config break/fix in `/etc/nginx/nginx.conf`, validated syntax with `sudo nginx -t`, reloaded with `sudo systemctl reload nginx`, and verified `$0.00` cleanup (`Terminated` instance + `0` leftover EBS volumes/snapshots).
-
-  * * **Day 02 — Security Group Firewall Break/Fix & Custom Golden AMI (`ap-southeast-2`):**
+* * **Day 02 — Security Group Firewall Break/Fix & Custom Golden AMI (`ap-southeast-2`):**
   * Simulated an AWS firewall outage by removing inbound `HTTP (80)` from the Security Group and verified `curl --connect-timeout 5 -I` fails with `Connection timed out` (silent packet drop) while `localhost` remains healthy (`200 OK`), then restored `HTTP (80)` for immediate recovery.
   * Baked a custom **Amazon Machine Image (AMI)** (`day2-nginx-golden-ami`) from a configured Nginx instance, launched clone instances with **zero User Data** (including after terminating the original source instance), and verified immediate `HTTP/1.1 200 OK` responses on boot.
   * Executed full `$0.00` cleanup: terminated all EC2 instances, deregistered the custom AMI, and deleted its associated EBS snapshot (`0` volumes, `0` snapshots).
