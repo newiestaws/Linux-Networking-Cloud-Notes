@@ -20,6 +20,8 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 * **`free -h`** — Check total/used RAM and swap memory in human-readable format.
 * **`uptime`** — Check system runtime and current load averages.
 * **`systemctl status <service>`** — Verify whether a service (e.g., `nginx`) is `active (running)`, `enabled` at boot, and inspect recent log lines.
+* **`sudo nginx -t`** — Test `/etc/nginx/nginx.conf` syntax for errors before reloading or restarting the web server.
+* **`sudo systemctl reload nginx`** — Apply valid Nginx configuration changes cleanly without dropping active connections.
 * **`top`**, **`df -h`**, **`du -sh * | sort -h`**, **`lsblk`**, **`sudo apt update && sudo apt install <package> -y`**
 
 ---
@@ -30,10 +32,13 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 * **`grep "error" app.log`**
 * **Pipes & Chaining**: `tail -n 20 app.log | grep "error"` vs. `tail -n 20 app.log && grep "error" app.log`
 * **`sudo journalctl -u <service>`** — View systemd logs filtered to a specific **U**nit/service (e.g., `nginx` or `ssh`).
-* **`sudo journalctl -u <service> -n 15`** — Show the last **N**umber (`15`) of log lines for a specific service.
+* **`sudo journalctl -u <service> -n 15 --no-pager`** — Show the last **N**umber (`15`) of log lines directly in the terminal without opening `less` or truncating long lines.
 * **`sudo journalctl -u <service> -f`** — **F**ollow live service logs in real time (`Ctrl+C` to stop).
 * **`sudo journalctl -u <service> -p err -n 15`** — Filter by **P**riority (`err`) to show only the last 15 errors for a service.
 * **`sudo journalctl | grep "<text>"`** — Search systemd journal logs for a specific keyword or test entry (`logger`).
+* **`sudo tail -n 20 /var/log/auth.log`** — Inspect recent authentication events, SSH login attempts, and `sudo` command execution trails (`TTY`, `PWD`, `USER`, `COMMAND`).
+* **`sudo grep -i "failed" /var/log/auth.log | tail -n 5`** — Case-insensitive search (`-i`) for failed login/privilege events in `/var/log/auth.log`.
+* **`sudo grep -i "warning" /var/log/syslog | tail -n 8`** — Case-insensitive search for system-wide warnings in `/var/log/syslog`.
 * **`history -c && history -w`** — **C**lear in-memory Bash command history and **w**rite (`~/.bash_history`) to wipe sensitive/mistyped entries permanently.
 
 ---
@@ -53,5 +58,13 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 
 ---
 
+## 6. AWS Cloud & Troubleshooting Labs (Completed)
+* **Day 01 — EC2, Security Groups, User Data & Nginx Break/Fix (`ap-southeast-2`):**
+  * Launched `t3.micro` (Ubuntu 26.04 LTS), locked `SSH (22)` to `My IP`, opened `HTTP (80)` to `0.0.0.0/0`, and automated `nginx` installation via EC2 User Data.
+  * Verified web server availability from the terminal using `curl -I http://localhost` and `curl -I http://<PUBLIC_IP>`.
+  * Practiced config break/fix in `/etc/nginx/nginx.conf`, validated syntax with `sudo nginx -t`, reloaded with `sudo systemctl reload nginx`, and verified `$0.00` cleanup (`Terminated` instance + `0` leftover EBS volumes/snapshots).
+
+---
+
 ## Currently Learning
-* **Core AWS Infrastructure:** EC2 & User Data, EBS Linux volume mounting, S3 bucket policies & versioning, IAM Least Privilege roles, and custom VPC networking (Subnets, IGW, Route Tables, Security Groups vs. NACLs).
+* **Core AWS Infrastructure:** EC2 & User Data, Custom AMIs & EBS snapshots, S3 bucket policies & versioning, IAM Least Privilege roles, and custom VPC networking (Subnets, IGW, Route Tables, Security Groups vs. NACLs).
