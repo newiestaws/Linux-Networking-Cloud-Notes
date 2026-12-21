@@ -68,6 +68,19 @@ Documenting real-world Linux administration, troubleshooting, and networking com
   * Baked a custom **Amazon Machine Image (AMI)** (`day2-nginx-golden-ami`) from a configured Nginx instance, launched clone instances with **zero User Data** (including after terminating the original source instance), and verified immediate `HTTP/1.1 200 OK` responses on boot.
   * Executed full `$0.00` cleanup: terminated all EC2 instances, deregistered the custom AMI, and deleted its associated EBS snapshot (`0` volumes, `0` snapshots).
 
+---
+
+## 7. Storage, Block Devices & Filesystem Management
+* **`lsblk`** / **`lsblk /dev/<device>`** — List block devices, disk sizes, and `MOUNTPOINTS` to identify newly attached EBS volumes.
+* **`sudo mkfs.ext4 /dev/<device>`** — Format a blank block device with an `ext4` filesystem before mounting.
+* **`sudo mkdir -p /mnt/ebs-practice`** — Create an empty mount-point directory to attach a filesystem.
+* **`sudo mount /dev/<device> /mnt/ebs-practice`** — Mount a formatted block device onto a Linux directory.
+* **`df -h /mnt/ebs-practice`** — Inspect total capacity, used space, and available free space on a mounted filesystem.
+* **`echo "..." | sudo tee /mnt/ebs-practice/file.txt`** — Safely write files into a `root`-owned mount point without shell redirection permission errors.
+* **`sudo umount /mnt/ebs-practice`** — Safely flush data and unmount a filesystem before detaching the volume.
+* **`sudo rmdir /mnt/ebs-practice`** — Remove an empty mount-point directory safely (refuses if a drive is still mounted with data inside).
+
+
 
 ---
 
