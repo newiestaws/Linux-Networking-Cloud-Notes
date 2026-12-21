@@ -80,6 +80,25 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 * **`sudo umount /mnt/ebs-practice`** — Safely flush data and unmount a filesystem before detaching the volume.
 * **`sudo rmdir /mnt/ebs-practice`** — Remove an empty mount-point directory safely (refuses if a drive is still mounted with data inside).
 
+---
+
+## 8: AWS EBS Storage, Snapshots & Cross-AZ Disaster Recovery (`ap-southeast-2`)
+
+- **Core Architecture & Constraints:**
+  - **Availability Zone (AZ) Locking:** EBS volumes reside in a single physical AZ (`ap-southeast-2b`) and can only attach to EC2 instances in that exact same AZ.
+  - **NVMe Device Mapping:** AWS Nitro instances (`t3.micro`) expose attached secondary EBS volumes (`/dev/sdf`) inside Ubuntu Linux as NVMe block devices (`/dev/nvme1n1`).
+  - **Lifecycle Protection:** Root EBS volumes default to `Delete on Termination = Yes`, while secondary data volumes default to `Delete on Termination = No` to prevent accidental data loss.
+- **Live Cross-AZ Disaster Recovery Lab Executed:**
+  1. Provisioned a `2 GiB` `gp3` EBS volume (`Day3-Data-Volume`) in `ap-southeast-2b` and attached it to `Day3-EBS-Lab`.
+  2. Formatted the raw block device (`sudo mkfs.ext4 /dev/nvme1n1`), mounted it (`sudo mount /dev/nvme1n1 /mnt/ebs-data`), verified capacity (`df -h`), and persisted test data (`1.txt`).
+  3. Captured an incremental, region-level **EBS Snapshot** (`Day3-EBS-Snapshot`) backed by Amazon S3.
+  4. Simulated a single-AZ failure by terminating the `2b` instance and deleting the `2b` volume.
+  5. Restored `Day3-EBS-Snapshot` into a separate Availability Zone (`ap-southeast-2a`), attached it to a recovery EC2 instance (`Day3-Recovery-2a`), mounted it **without re-formatting**, and verified `1.txt` survived intact.
+- **Production Boot Safety (`/etc/fstab`):**
+  - Always mount persistent EBS volumes by `UUID` (`sudo blkid`) with the `nofail` flag (`defaults,nofail 0 2`) so a detached data drive never blocks an EC2 instance from booting.
+- **Cost Hygiene:** Executed clean Linux `umount` and verified `0` active instances, `0` EBS volumes, `0` snapshots, and `0` AMIs (`$0.00` spend).
+
+
 
 
 ---
