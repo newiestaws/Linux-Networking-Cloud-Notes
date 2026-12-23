@@ -98,7 +98,27 @@ Documenting real-world Linux administration, troubleshooting, and networking com
   - Always mount persistent EBS volumes by `UUID` (`sudo blkid`) with the `nofail` flag (`defaults,nofail 0 2`) so a detached data drive never blocks an EC2 instance from booting.
 - **Cost Hygiene:** Executed clean Linux `umount` and verified `0` active instances, `0` EBS volumes, `0` snapshots, and `0` AMIs (`$0.00` spend).
 
+ ---
+ 
+## 9: Amazon S3 Security, Versioning, Pre-Signed URLs, Lifecycle & CloudFront OAC
+- **Private S3 + CloudFront Origin Access Control (OAC):**
+  - Created a private S3 origin in `ap-southeast-2` (`Block all public access = ON`, `ACLs disabled`, `SSE-S3 + Bucket Key`).
+  - Configured a CloudFront distribution with OAC (`Sign requests`) and locked down the S3 Bucket Policy using `Principal: cloudfront.amazonaws.com` + `AWS:SourceArn`.
+  - Verified direct S3 Object URL fails with `403 Forbidden` while CloudFront HTTPS serves `HTTP/2 200` (and debugged edge-cached `403` error responses using cache-busting `?v=2`).
+- **S3 Versioning & Delete-Marker Recovery:**
+  - Enabled Bucket Versioning, simulated an accidental deletion, toggled **Show versions** ON, deleted the **Delete marker**, and restored the original object intact.
+- **S3 Pre-Signed URLs (Temporary Cryptographic Access):**
+  - Generated a time-limited SigV4 Pre-Signed URL (`120s`), verified `GET` (`curl -i` -> `200 OK`) vs. `HEAD` (`curl -I` -> `403 Forbidden`), and confirmed automatic expiration (`Request has expired`).
+- **S3 Lifecycle Rules:**
+  - Created rule `cleanup-old-versions-30d` to permanently delete noncurrent versions after `30` days and clean up incomplete multipart uploads after `7` days.
 
+---
+
+## 10: IAM Least-Privilege JSON Policies & EC2 Instance Roles
+- **Zero Hardcoded Access Keys:**
+  - Created IAM Role `EC2-S3-ReadOnly-Lab-Role` (`AWS service -> EC2`) with an inline least-privilege JSON policy granting only `s3:ListBucket` (`arn:aws:s3:::iam-role-lab-ak-2026`) and `s3:GetObject` (`arn:aws:s3:::iam-role-lab-ak-2026/*`).
+  - Launched a `t3.micro` Ubuntu EC2 instance with the IAM Instance Profile attached, verified temporary STS credentials via `aws sts get-caller-identity`, proved `aws s3 ls` and `aws s3 cp` (download) succeed without `aws configure`, and verified `aws s3 cp` (upload) is blocked with `AccessDenied` (`s3:PutObject`).
+- **Cost Discipline:** Terminated EC2 and emptied/deleted all S3 buckets and CloudFront distributions (`0` active billable resources).
 
 
 ---
