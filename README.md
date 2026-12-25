@@ -40,12 +40,15 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 * **`sudo grep -i "failed" /var/log/auth.log | tail -n 5`** — Case-insensitive search (`-i`) for failed login/privilege events in `/var/log/auth.log`.
 * **`sudo grep -i "warning" /var/log/syslog | tail -n 8`** — Case-insensitive search for system-wide warnings in `/var/log/syslog`.
 * **`history -c && history -w`** — **C**lear in-memory Bash command history and **w**rite (`~/.bash_history`) to wipe sensitive/mistyped entries permanently.
+* **grep -i / -n / -v "<pattern>" <file>** — Search case-insensitively (-i), display matching line numbers (-n), or invert matches to exclude lines (-v).
+• **logger "<message>"** — Write a custom timestamped audit entry directly into systemd journald and /var/log/syslog for log testing and script tracking.
 
 ---
 
 ## 4. File Permissions & Ownership
 * **`chmod 700 users.txt`** (restrict owner-only access)
 * **`sudo chown user:group file`**, **`whoami`**
+* **sudo chown -R user:group <directory>** — Recursively transfer ownership of a directory and all files inside it to a specific user and group.
 * **`id`** — Display full user identity profile (`UID`, primary `GID`, and all group memberships).
 * **`groups`** — Print a quick list of all group names the current user belongs to.
 
@@ -55,6 +58,7 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 * **`ip a`**, **`ip route`** (interfaces and routing table)
 * **`dig +short amazon.com`** (DNS resolution)
 * **`curl -I http://localhost`** / **`curl -I`** / **`curl -IL`** (HTTP headers and redirects)
+* **sudo ss -tulpn** — Inspect all listening TCP (-t) and UDP (-u) ports (-l) with numeric port numbers (-n) and owning process names/PIDs (-p).
 
 ---
 
