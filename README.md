@@ -30,26 +30,25 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 * **`cat` / `head` / `tail -n 20`**
 * **`echo >` vs. `echo >>`** (overwrite vs. append)
 * **`grep "error" app.log`**
+* **`grep -i / -n / -v "<pattern>" <file>`** — Search case-insensitively (`-i`), display matching line numbers (`-n`), or invert matches to exclude lines (`-v`).
 * **Pipes & Chaining**: `tail -n 20 app.log | grep "error"` vs. `tail -n 20 app.log && grep "error" app.log`
 * **`sudo journalctl -u <service>`** — View systemd logs filtered to a specific **U**nit/service (e.g., `nginx` or `ssh`).
 * **`sudo journalctl -u <service> -n 15 --no-pager`** — Show the last **N**umber (`15`) of log lines directly in the terminal without opening `less` or truncating long lines.
 * **`sudo journalctl -u <service> -f`** — **F**ollow live service logs in real time (`Ctrl+C` to stop).
 * **`sudo journalctl -u <service> -p err -n 15`** — Filter by **P**riority (`err`) to show only the last 15 errors for a service.
+* **`logger "<message>"`** — Write a custom timestamped audit entry directly into `systemd` journald and `/var/log/syslog` for log pipeline testing and script tracking.
 * **`sudo journalctl | grep "<text>"`** — Search systemd journal logs for a specific keyword or test entry (`logger`).
 * **`sudo tail -n 20 /var/log/auth.log`** — Inspect recent authentication events, SSH login attempts, and `sudo` command execution trails (`TTY`, `PWD`, `USER`, `COMMAND`).
 * **`sudo grep -i "failed" /var/log/auth.log | tail -n 5`** — Case-insensitive search (`-i`) for failed login/privilege events in `/var/log/auth.log`.
 * **`sudo grep -i "warning" /var/log/syslog | tail -n 8`** — Case-insensitive search for system-wide warnings in `/var/log/syslog`.
 * **`history -c && history -w`** — **C**lear in-memory Bash command history and **w**rite (`~/.bash_history`) to wipe sensitive/mistyped entries permanently.
-* - **grep -i / -n / -v "<pattern>" <file>** — Search case-insensitively (`-i`), display matching line numbers (`-n`), or invert matches to exclude lines (`-v`).
-- **logger "<message>"** — Write a custom timestamped audit entry directly into `systemd` journald and `/var/log/syslog` for log pipeline testing and script tracking.
 
 ---
 
 ## 4. File Permissions & Ownership
 * **`chmod 700 users.txt`** (restrict owner-only access)
 * **`sudo chown user:group file`**, **`whoami`**
-* - **sudo chown -R user:group <directory>** — Recursively transfer ownership of a directory and all files inside it to a specific user and group.
-
+* **`sudo chown -R user:group <directory>`** — Recursively transfer ownership of a directory and all files inside it to a specific user and group.
 * **`id`** — Display full user identity profile (`UID`, primary `GID`, and all group memberships).
 * **`groups`** — Print a quick list of all group names the current user belongs to.
 
@@ -57,9 +56,9 @@ Documenting real-world Linux administration, troubleshooting, and networking com
 
 ## 5. Network & Web Server Diagnostics
 * **`ip a`**, **`ip route`** (interfaces and routing table)
+* **`sudo ss -tulpn`** — Inspect all listening TCP (`-t`) and UDP (`-u`) ports (`-l`) with numeric port numbers (`-n`) and owning process names/PIDs (`-p`).
 * **`dig +short amazon.com`** (DNS resolution)
 * **`curl -I http://localhost`** / **`curl -I`** / **`curl -IL`** (HTTP headers and redirects)
-* - **sudo ss -tulpn** — Inspect all listening TCP (`-t`) and UDP (`-u`) ports (`-l`) with numeric port numbers (`-n`) and owning process names/PIDs (`-p`).
 
 ---
 
