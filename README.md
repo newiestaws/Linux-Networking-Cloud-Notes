@@ -71,6 +71,11 @@ Documenting real-world Linux administration, troubleshooting, and networking com
   * Simulated an AWS firewall outage by removing inbound `HTTP (80)` from the Security Group and verified `curl --connect-timeout 5 -I` fails with `Connection timed out` (silent packet drop) while `localhost` remains healthy (`200 OK`), then restored `HTTP (80)` for immediate recovery.
   * Baked a custom **Amazon Machine Image (AMI)** (`day2-nginx-golden-ami`) from a configured Nginx instance, launched clone instances with **zero User Data** (including after terminating the original source instance), and verified immediate `HTTP/1.1 200 OK` responses on boot.
   * Executed full `$0.00` cleanup: terminated all EC2 instances, deregistered the custom AMI, and deleted its associated EBS snapshot (`0` volumes, `0` snapshots).
+  * **03 — Amazon Linux Web Deployment (`dnf` + `httpd`) & Dynamic IP Security Group Fix:**
+  * Diagnosed an SSH connection timeout caused by a dynamic ISP IP change, updated the Security Group inbound SSH (`22`) rule to the new public IP, and established SSH access.
+  * Provisioned and enabled Apache HTTP Server on Amazon Linux using `sudo dnf install httpd -y` and `sudo systemctl enable --now httpd`.
+  * Deployed a custom HTML webpage at `/var/www/html/index.html`, verified `HTTP/1.1 200 OK` headers via `curl -I`, and confirmed public browser access.
+
 
 ---
 
